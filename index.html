@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Registration Form</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 30px;
+    }
+    form {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        width: 350px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+    button {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #2563eb;
+    }
+    .error {
+        color: red;
+        font-size: 0.9em;
+    }
+</style>
+</head>
+<body>
+
+<form id="registrationForm" onsubmit="return validateForm()">
+    <h2>User Registration</h2>
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Enter your name">
+    <div id="nameError" class="error"></div>
+    <label for="email">Email ID:</label>
+    <input type="text" id="email" placeholder="Enter your email">
+    <div id="emailError" class="error"></div>
+    <label for="creditCard">Credit Card Number:</label>
+    <input type="text" id="creditCard" placeholder="Enter 16-digit card number">
+    <div id="creditCardError" class="error"></div>
+    <label for="phone">Phone Number:</label>
+    <input type="text" id="phone" placeholder="Enter 10-digit phone number">
+    <div id="phoneError" class="error"></div>
+    <label for="password">Password:</label>
+    <input type="password" id="password" placeholder="Enter password">
+    <div id="passwordError" class="error"></div>
+    <label for="confirmPassword">Confirm Password:</label>
+    <input type="password" id="confirmPassword" placeholder="Re-enter password">
+    <div id="confirmPasswordError" class="error"></div>
+    <button type="submit">Register</button>
+</form>
+<script>
+function validateForm() {
+    let isValid = true;
+    // Clear previous error messages
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("creditCardError").innerHTML = "";
+    document.getElementById("phoneError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+    document.getElementById("confirmPasswordError").innerHTML = "";
+    // Get form values
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let creditCard = document.getElementById("creditCard").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let confirmPassword = document.getElementById("confirmPassword").value.trim();
+    // Name validation
+    if (name.length < 2) {
+        document.getElementById("nameError").innerHTML = "Please enter a valid name.";
+        isValid = false;
+    }
+    // Email validation
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        document.getElementById("emailError").innerHTML = "Please enter a valid email address.";
+        isValid = false;
+    }
+    // Credit card validation
+    let creditCardRegex = /^\d{16}$/;
+    if (!creditCardRegex.test(creditCard)) {
+        document.getElementById("creditCardError").innerHTML = "Credit card number must be exactly 16 digits.";
+        isValid = false;
+    }
+    // Phone number validation
+    let phoneRegex = /^\d{10}$/;
+    if (!phoneRegex.test(phone)) {
+        document.getElementById("phoneError").innerHTML = "Phone number must be exactly 10 digits.";
+        isValid = false;
+    }
+    // Password validation
+    let passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+    if (!passwordRegex.test(password)) {
+        document.getElementById("passwordError").innerHTML = "Password must be at least 8 characters and include letters & numbers.";
+        isValid = false;
+    }
+    // Confirm password validation
+    if (confirmPassword !== password || confirmPassword === "") {
+        document.getElementById("confirmPasswordError").innerHTML = "Passwords do not match.";
+        isValid = false;
+    }
+    return isValid;
+}
+</script>
+</body>
+</html>
